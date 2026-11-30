@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#07090a" />
+  <meta name="description" content="THE CORRIDOR — a cinematic third-person martial arts survival game. Wing Chun vs Karate in a flickering abandoned tenement." />
+  <title>THE CORRIDOR — A Martial Arts Survival Game</title>
+  <script type="module" crossorigin src="./assets/index-B_m4g1tj.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-DWLCobn0.css">
+</head>
+<body>
+  <div id="app" class="is-menu">
+    <canvas id="scene" aria-label="3D game view"></canvas>
+    <canvas id="fx-canvas"></canvas>
+    <div class="grade" aria-hidden="true"></div>
+    <div class="grain" aria-hidden="true"></div>
+    <div class="vignette" aria-hidden="true"></div>
+    <div id="danger-vignette" aria-hidden="true"></div>
+    <div id="flash" aria-hidden="true"></div>
+    <div id="letterbox" aria-hidden="true"><i></i><i></i></div>
+
+    <section id="hud" class="hud" aria-label="Game HUD">
+      <div class="hud-top">
+        <div class="location">
+          <span class="location-kicker">ABANDONED TENEMENT</span>
+          <strong>FLOOR 09 <em>·</em> 03:17 AM</strong>
+        </div>
+        <div class="wave-chip">
+          <span class="wave-label">WAVE</span>
+          <span id="wave-number">01</span>
+          <i></i>
+          <span id="enemy-count">3 LEFT</span>
+        </div>
+        <div class="score-chip">
+          <span>SCORE</span>
+          <strong id="score">000000</strong>
+        </div>
+      </div>
+
+      <div class="target-tag" id="target-tag">
+        <span class="target-diamond"></span>
+        <div>
+          <b id="target-name">THUG</b>
+          <small id="target-weapon">UNARMED</small>
+        </div>
+      </div>
+
+      <div class="combo-panel" id="combo-panel">
+        <div class="combo-rank" id="combo-rank">D</div>
+        <div class="combo-main"><span id="combo-count">0</span><small>HIT COMBO</small></div>
+        <div class="combo-style" id="combo-style">MESSY</div>
+      </div>
+
+      <div class="move-callout" id="move-callout">
+        <span id="move-style">WING CHUN</span>
+        <strong id="move-name">CHAIN PUNCH</strong>
+      </div>
+
+      <div class="bottom-hud">
+        <div class="fighter-card">
+          <div class="portrait" id="portrait"><span>林</span></div>
+          <div class="fighter-data">
+            <div class="fighter-name"><strong id="fighter-name">LIN WEI</strong><span id="fighter-style">WING CHUN</span></div>
+            <div class="bar health"><i id="health-fill"></i><b id="health-ghost"></b></div>
+            <div class="bar focus"><i id="focus-fill"></i></div>
+            <div class="bar-labels"><span>VITALITY</span><span id="focus-label">FOCUS</span></div>
+          </div>
+        </div>
+        <div class="controls-hint">
+          <span><kbd>WASD</kbd> MOVE</span>
+          <span><kbd>J</kbd> STRIKE</span>
+          <span><kbd>K</kbd> HEAVY</span>
+          <span><kbd>SPACE</kbd> DODGE</span>
+          <span><kbd>SHIFT</kbd> GUARD</span>
+          <span><kbd>Q</kbd> FOCUS</span>
+        </div>
+      </div>
+
+      <div class="finish-prompt" id="finish-prompt">
+        <span class="finish-key">F</span>
+        <div><b>EXECUTE</b><small>FINISH THEM</small></div>
+      </div>
+
+      <div class="focus-vignette" id="focus-ui">
+        <span>FOCUS</span>
+        <div class="focus-ticks"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      </div>
+
+      <div class="mobile-controls" id="mobile-controls">
+        <div class="stick-zone" id="stick-zone">
+          <div class="stick-base"><div class="stick-knob" id="stick-knob"></div></div>
+          <span>MOVE</span>
+        </div>
+        <div class="mobile-actions">
+          <div class="action-row">
+            <button class="act act-focus" data-action="focus" aria-label="Focus">氣<small>FOCUS</small></button>
+            <button class="act act-heavy" data-action="heavy" aria-label="Heavy attack">踢<small>HEAVY</small></button>
+            <button class="act act-finish" data-action="finish" aria-label="Finisher">終<small>FINISH</small></button>
+          </div>
+          <div class="action-row">
+            <button class="act act-block" data-action="block" aria-label="Guard">守<small>GUARD</small></button>
+            <button class="act act-dodge" data-action="dodge" aria-label="Dodge">閃<small>DODGE</small></button>
+            <button class="act act-light" data-action="light" aria-label="Strike">拳<small>STRIKE</small></button>
+          </div>
+        </div>
+      </div>
+
+      <button class="pause-button" id="pause-button" aria-label="Pause">Ⅱ</button>
+    </section>
+
+    <section id="menu" class="menu">
+      <div class="menu-gradient"></div>
+      <header class="menu-top">
+        <div class="film-mark"><span></span> A MARTIAL ARTS SURVIVAL FILM</div>
+        <div class="menu-meta"><span>9TH FLOOR</span><span class="live-dot"></span><span>03:17 AM</span></div>
+      </header>
+
+      <div class="menu-copy">
+        <div class="chinese-mark" aria-hidden="true">走廊</div>
+        <p class="eyebrow">TEN MEN. ONE HALLWAY. NO MERCY.</p>
+        <h1>THE<br><span>CORRIDOR</span></h1>
+        <div class="title-rule"><i></i><span>武</span><i></i></div>
+        <p class="synopsis">A deal went bad on the ninth floor. Now every door is locked, the lights are dying, and the building is coming for you. Choose your discipline. Clear every wave. Walk out.</p>
+      </div>
+
+      <div class="select-rail" role="radiogroup" aria-label="Choose your fighter">
+        <div class="fighter-select is-active" data-char="lin" role="radio" aria-checked="true" tabindex="0">
+          <div class="select-index">01</div>
+          <div class="select-glyph">詠</div>
+          <div class="select-info">
+            <small>WING CHUN · HONG KONG</small>
+            <h2>LIN WEI</h2>
+            <p>Close-range chain punches, trapping hands and explosive palms. Never stops moving forward.</p>
+            <div class="stat-row"><span>SPEED</span><i><b style="--v:88%"></b></i><span>POWER</span><i><b style="--v:64%"></b></i></div>
+          </div>
+        </div>
+        <div class="fighter-select" data-char="kai" role="radio" aria-checked="false" tabindex="0">
+          <div class="select-index">02</div>
+          <div class="select-glyph">空</div>
+          <div class="select-info">
+            <small>SHOTOKAN KARATE · OSAKA</small>
+            <h2>KAI SATO</h2>
+            <p>Linear strikes, iron legs and devastating counter-kicks. One clean hit ends the argument.</p>
+            <div class="stat-row"><span>SPEED</span><i><b style="--v:66%"></b></i><span>POWER</span><i><b style="--v:92%"></b></i></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="menu-actions">
+        <button id="play-button" class="play-button" aria-label="Play"><span>PLAY</span><i>→</i></button>
+        <div class="menu-hints">
+          <span><kbd>WASD</kbd> MOVE</span><span><kbd>J</kbd>/<kbd>K</kbd> STRIKE</span><span><kbd>SPACE</kbd> DODGE</span><span><kbd>SHIFT</kbd> GUARD</span><span><kbd>Q</kbd> FOCUS</span>
+        </div>
+      </div>
+
+      <footer class="menu-foot">
+        <span>HEADPHONES RECOMMENDED</span>
+        <span class="foot-center">SURVIVE ALL FOUR WAVES</span>
+        <button id="sound-toggle" class="sound-toggle" aria-label="Toggle sound">SOUND <b>ON</b></button>
+      </footer>
+      <div class="rating">18+<small>VIOLENCE<br>STRONG LANGUAGE</small></div>
+    </section>
+
+    <div id="wave-banner" class="wave-banner">
+      <div class="wb-line"></div>
+      <small id="wb-kicker">WAVE 01</small>
+      <strong id="wb-title">THE LOCALS</strong>
+      <span id="wb-sub">3 HOSTILES · NO WEAPONS</span>
+      <div class="wb-line"></div>
+    </div>
+
+    <div id="tutorial" class="tutorial">
+      <span>MOVE <b>WASD</b></span><span>STRIKE <b>J</b></span><span>HEAVY <b>K</b></span><span>DODGE <b>SPACE</b></span><span>GUARD <b>SHIFT</b></span>
+    </div>
+
+    <div id="pause" class="overlay pause-screen">
+      <div class="overlay-card">
+        <small>THE HALLWAY WAITS</small>
+        <h2>PAUSED</h2>
+        <div class="pause-buttons">
+          <button id="resume-button" class="solid-button">RESUME</button>
+          <button id="quit-button" class="ghost-button">QUIT TO MENU</button>
+        </div>
+        <p>Tip: a well-timed guard becomes a parry. Watch the red flash.</p>
+      </div>
+    </div>
+
+    <div id="end-screen" class="overlay end-screen">
+      <div class="end-bg"></div>
+      <div class="overlay-card end-card">
+        <small id="end-kicker">FLOOR CLEARED</small>
+        <h2 id="end-title">THE CORRIDOR<br>IS CLEAR</h2>
+        <p id="end-copy">You walked in with nothing. You leave with everything.</p>
+        <div class="end-stats">
+          <div><span>SCORE</span><strong id="end-score">000000</strong></div>
+          <div><span>BEST COMBO</span><strong id="end-combo">0</strong></div>
+          <div><span>TIME</span><strong id="end-time">00:00</strong></div>
+          <div><span>TAKEDOWNS</span><strong id="end-kills">0</strong></div>
+        </div>
+        <div class="end-buttons">
+          <button id="retry-button" class="solid-button">FIGHT AGAIN</button>
+          <button id="menu-button" class="ghost-button">CHANGE FIGHTER</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="loading" class="loading">
+      <div class="loading-mark">走廊</div>
+      <div class="loading-line"><i></i></div>
+      <span>ENTERING THE BUILDING</span>
+    </div>
+
+    <div id="rotate-hint" class="rotate-hint">Rotate for the full experience</div>
+  </div>
+
+</body>
+</html>
