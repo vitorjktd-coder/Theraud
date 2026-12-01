@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#090614" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2314051f'/%3E%3Cpath d='M6 15c0-5 3-8 8-8h5c4 0 7 3 7 7v4c0 4-3 7-7 7h-5c-3 0-5-1-6-3l-3 1 1-4c0-1-1-2-1-4z' fill='%23ff3d85'/%3E%3Cpath d='M10 13h12v3H10z' fill='%23ffd166'/%3E%3C/svg%3E" />
+  <title>RING BELLES — Pixel Prize Fight</title>
+  <meta name="description" content="A neon pixel-art boxing game. Pick your fists, guard your chin, and become the Belle of the Brawl." />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main id="app">
+    <div id="marquee" aria-hidden="true">
+      <span class="marquee-star">★</span>
+      <span>BELLE BRAWL ARENA</span>
+      <span class="marquee-dot">◆</span>
+      <span>TONIGHT: GIRLS ONLY</span>
+      <span class="marquee-star">★</span>
+    </div>
+
+    <header id="mobileBrand" aria-hidden="true">
+      <span>RING</span><strong>BELLES</strong><em>PIXEL PRIZE FIGHT</em>
+    </header>
+
+    <div id="stageWrap">
+      <canvas id="game" width="480" height="300" aria-label="Ring Belles boxing game"></canvas>
+      <div class="scanlines" aria-hidden="true"></div>
+      <div class="vignette" aria-hidden="true"></div>
+
+      <div id="overlay">
+        <button id="actionBtn" type="button">START</button>
+        <div id="buttonHint">PRESS ENTER</div>
+      </div>
+    </div>
+
+    <div id="touch" aria-label="Touch controls">
+      <div class="touch-move">
+        <button class="tbtn" data-key="ArrowLeft" aria-label="Move left">◀</button>
+        <button class="tbtn" data-key="ArrowRight" aria-label="Move right">▶</button>
+      </div>
+      <div class="touch-fight">
+        <button class="tbtn punch" data-key="KeyJ" aria-label="Jab">J<span>JAB</span></button>
+        <button class="tbtn punch" data-key="KeyK" aria-label="Hook">K<span>HOOK</span></button>
+        <button class="tbtn punch" data-key="KeyL" aria-label="Uppercut">L<span>UPPER</span></button>
+        <button class="tbtn guard" data-key="KeyS" aria-label="Guard">S<span>GUARD</span></button>
+        <button class="tbtn super" data-key="Space" aria-label="Super">★<span>SUPER</span></button>
+      </div>
+    </div>
+
+    <section id="mobileCard" aria-hidden="true">
+      <div class="mc-kicker">TONIGHT'S MAIN CARD</div>
+      <div class="mc-names"><span>ROXY RIOT</span><i>VS</i><span>THE CHALLENGERS</span></div>
+      <div class="mc-stats">
+        <div><b>03</b><span>ROUNDS</span></div>
+        <div><b>03</b><span>RIVALS</span></div>
+        <div><b>01</b><span>CROWN</span></div>
+      </div>
+      <div class="mc-roster">
+        <div><b>01</b><span>MIMI MAYHEM</span><em>BLUE BOMB</em></div>
+        <div><b>02</b><span>VELVET VEX</span><em>NIGHT QUEEN</em></div>
+        <div><b>03</b><span>BIANCA BLITZ</span><em>GOLDEN GLOVE</em></div>
+      </div>
+      <div class="mc-rules">
+        <div><b>2/3</b><span>ROUNDS TO WIN</span></div>
+        <div><b>KO</b><span>ENDS THE BOUT</span></div>
+        <div><b>★</b><span>FILL FOR SUPER</span></div>
+      </div>
+      <div class="mc-purse">
+        <span>PRIZE PURSE</span>
+        <b>$50,000</b>
+        <em>WINNER TAKES ALL</em>
+      </div>
+      <div class="mc-tip"><span>★</span><div><b>STAR POWER</b><em>LAND HITS TO CHARGE IT. TAP ★ WHEN IT BURNS GOLD.</em></div></div>
+      <div class="mc-venue"><span>BELLE BRAWL ARENA</span><i>◆</i><span>TONIGHT ONLY</span></div>
+      <p>LANDSCAPE RECOMMENDED · HEADPHONES ADVISED</p>
+    </section>
+
+    <div id="footer">
+      <span class="footer-key">1 CREDIT</span>
+      <span class="footer-title">RING BELLES <i>//</i> PIXEL PRIZE FIGHT</span>
+      <span class="footer-key">HIGH SCORE 000000</span>
+    </div>
+  </main>
+
+  <script type="module" src="src/game.js"></script>
+</body>
+</html>
